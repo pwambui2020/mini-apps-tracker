@@ -1,0 +1,26 @@
+<view class="service-card" onTap="handleTap">
+  <view class="card-content">
+    <view class="status-indicator {{service.status}}"></view>
+    <view class="service-info">
+      <view class="service-header">
+        <text class="service-name">{{service.name}}</text>
+        <text class="status-text {{service.status}}">{{service.status}}</text>
+      </view>
+      
+      <view class="service-details">
+        <text class="url">{{service.url}}</text>
+        <view class="metrics">
+          <view class="metric">
+            <text class="metric-label">Response</text>
+            <text class="metric-value">{{service.responseTime || '-'}}ms</text>
+          </view>
+          <view class="metric">
+            <text class="metric-label">Uptime</text>
+            <text class="metric-value">{{service.uptime || 0}}%</text>
+          </view>
+        </view>
+        <text class="last-check">Last checked: {{formattedDate}}</text>
+      </view>
+    </view>
+  </view>
+</view>

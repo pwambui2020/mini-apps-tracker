@@ -1,0 +1,83 @@
+<view class="page">
+  <form onSubmit="onSubmit" onReset="onReset">
+    <view class="form-group">
+      <view class="form-item">
+        <view class="label">Service Name *</view>
+        <input 
+          class="input {{errors.serviceName ? 'error' : ''}}"
+          value="{{formData.serviceName}}"
+          onInput="onInput"
+          data-field="serviceName"
+          placeholder="Enter service name"
+        />
+        <view class="error-text" a:if="{{errors.serviceName}}">
+          {{errors.serviceName}}
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="label">URL/Endpoint *</view>
+        <input 
+          class="input {{errors.url ? 'error' : ''}}"
+          value="{{formData.url}}"
+          onInput="onInput"
+          data-field="url"
+          placeholder="https://api.example.com"
+        />
+        <view class="error-text" a:if="{{errors.url}}">
+          {{errors.url}}
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="label">Check Frequency *</view>
+        <picker
+          onChange="onInput"
+          data-field="frequency"
+          value="{{formData.frequency}}"
+          range="{{frequencyOptions}}"
+          range-key="label"
+          class="{{errors.frequency ? 'error' : ''}}"
+        >
+          <view class="picker">
+            {{formData.frequency ? 
+              frequencyOptions.find(opt => opt.value === formData.frequency).label : 
+              'Select check frequency'
+            }}
+          </view>
+        </picker>
+        <view class="error-text" a:if="{{errors.frequency}}">
+          {{errors.frequency}}
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="label">Expected Status Code</view>
+        <input 
+          class="input"
+          type="number"
+          value="{{formData.expectedStatus}}"
+          onInput="onInput"
+          data-field="expectedStatus"
+          placeholder="200"
+        />
+      </view>
+
+      <view class="form-item">
+        <view class="label">Description</view>
+        <textarea 
+          class="textarea"
+          value="{{formData.description}}"
+          onInput="onInput"
+          data-field="description"
+          placeholder="Service description (optional)"
+        />
+      </view>
+    </view>
+
+    <view class="button-group">
+      <button type="primary" formType="submit">Add Service</button>
+      <button formType="reset">Reset</button>
+    </view>
+  </form>
+</view>

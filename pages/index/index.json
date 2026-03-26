@@ -1,0 +1,13 @@
+{
+  "defaultTitle": "Service Availability",
+  "usingComponents": {
+    "service-card": "/components/service-card/service-card",
+    "loading": "antd-mini/es/loading/index",
+    "icon": "antd-mini/es/icon/index",
+    "card": "antd-mini/es/card/index",
+    "badge": "antd-mini/es/Badge/index",
+    "floating-button": "antd-mini/es/FloatingButton/index"
+  },
+  "pullRefresh": true,
+  "enableScrollBar": "NO"
+}

@@ -1,0 +1,10 @@
+{
+  "defaultTitle": "Add Service",
+  "usingComponents": {
+    "form": "antd-mini/es/Form/index",
+    "form-item": "antd-mini/es/Form/FormItem/index",
+    "input": "antd-mini/es/Input/index",
+    "picker": "antd-mini/es/Picker/index",
+    "button": "antd-mini/es/Button/index"
+  }
+}

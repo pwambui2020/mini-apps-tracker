@@ -1,0 +1,50 @@
+<view class="page">
+  <loading className="loading-center" a:if="{{loading}}" />
+  
+  <view class="content" a:else>
+    <card>
+      <view class="stats-overview">
+        <view class="stat-item">
+          <text class="stat-value">{{totalServices}}</text>
+          <text class="stat-label">Total</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value {{averageUptime < 90 ? 'warning' : ''}}">
+            {{averageUptime}}%
+          </text>
+          <text class="stat-label">Uptime</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value {{issuesCount > 0 ? 'error' : ''}}">
+            {{issuesCount}}
+          </text>
+          <text class="stat-label">Issues</text>
+        </view>
+      </view>
+    </card>
+
+    <view class="services-list">
+      <block a:if="{{services.length > 0}}">
+        <service-card
+          a:for="{{services}}"
+          service="{{item}}"
+          onTap="onServiceTap"
+          className="service-item"
+        />
+      </block>
+      <view class="empty-state" a:else>
+        <icon type="info-circle" size="32" color="#999999" />
+        <text>No services added yet</text>
+        <text class="hint-text">Tap the + button to add a service</text>
+      </view>
+    </view>
+  </view>
+
+  <floating-button
+    type="primary"
+    className="add-button"
+    onTap="onAddService"
+  >
+    <icon type="plus" color="#ffffff" />
+  </floating-button>
+</view>

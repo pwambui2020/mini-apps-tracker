@@ -1,0 +1,12 @@
+{
+  "defaultTitle": "Service Statistics",
+  "usingComponents": {
+    "service-card": "/components/service-card/service-card",
+    "loading": "antd-mini/es/Loading/index",
+    "icon": "antd-mini/es/Icon/index",
+    "progress": "antd-mini/es/Progress/index",
+    "card": "antd-mini/es/Card/index"
+  },
+  "pullRefresh": true,
+  "enableScrollBar": true
+}

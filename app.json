@@ -1,0 +1,32 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/service-form/service-form",
+    "pages/statistics/statistics"
+  ],
+  "window": {
+    "defaultTitle": "Service Tracker",
+    "titleBarColor": "#1890ff",
+    "navigationBarForceEnable": true,
+    "transparentTitle": "none",
+    "showNavigationBarLogo": false
+  },
+  "networkTimeout": {
+    "request": 10000,
+    "connectSocket": 10000,
+    "uploadFile": 10000,
+    "downloadFile": 10000
+  },
+  "theme": {
+    "primary-color": "#1890ff",
+    "success-color": "#52c41a",
+    "warning-color": "#faad14",
+    "error-color": "#ff4d4f"
+  },
+  "debug": true,
+  "permission": {
+    "scope.network": {
+      "desc": "Network access is required to monitor service availability"
+    }
+  }
+}

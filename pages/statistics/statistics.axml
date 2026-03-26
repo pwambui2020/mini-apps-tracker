@@ -1,0 +1,64 @@
+<view class="page">
+  <loading-indicator a:if="{{loading}}" />
+  
+  <view class="content" a:else>
+    <service-card service="{{service}}" />
+    
+    <view class="time-range">
+      <view 
+        a:for="{{timeRanges}}"
+        class="range-option {{currentTimeRange === item.value ? 'active' : ''}}"
+        data-value="{{item.value}}"
+        onTap="onTimeRangeChange"
+      >
+        {{item.label}}
+      </view>
+    </view>
+
+    <view class="stats-overview">
+      <view class="stat-card">
+        <text class="stat-label">Uptime</text>
+        <text class="stat-value {{history.uptime < 90 ? 'warning' : ''}}">
+          {{history.uptime}}%
+        </text>
+      </view>
+      
+      <view class="stat-card">
+        <text class="stat-label">Avg Response</text>
+        <text class="stat-value">
+          {{history.avgResponseTime}}ms
+        </text>
+      </view>
+    </view>
+
+    <view class="history-section">
+      <text class="section-title">Check History</text>
+      <view class="history-list">
+        <block a:if="{{history.checks.length > 0}}">
+          <view 
+            a:for="{{history.checks}}"
+            class="check-item {{item.statusClass}}"
+          >
+            <view class="check-header">
+              <text class="check-date">{{item.formattedDate}}</text>
+              <text class="check-status">{{item.status}}</text>
+            </view>
+            <view class="check-details">
+              <text class="response-time">Response: {{item.responseTime}}ms</text>
+              <text class="status-code" a:if="{{item.statusCode}}">
+                Status: {{item.statusCode}}
+              </text>
+              <text class="error-message" a:if="{{item.error}}">
+                Error: {{item.error}}
+              </text>
+            </view>
+          </view>
+        </block>
+        <view class="empty-state" a:else>
+          <icon type="info" size="32" color="#999999" />
+          <text>No check history available</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
